@@ -874,6 +874,10 @@ def train(attn_implementation=None):
                 model.to(torch.float16)
         rank0_print("Adding LoRA adapters...")
         model = get_peft_model(model, lora_config)
+        if training_args.bits == 16 and training_args.fp16:
+            for param in model.parameters():
+                if param.requires_grad:
+                    param.data = param.data.to(torch.float32)
 
     if 'mpt' in model_args.model_name_or_path:
         tokenizer = transformers.AutoTokenizer.from_pretrained(
