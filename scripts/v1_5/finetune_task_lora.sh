@@ -1,8 +1,7 @@
 #!/bin/bash
 
-deepspeed llava/train/train_mem.py \
+CUDA_VISIBLE_DEVICES=0 python llava/train/train_mem.py \
     --lora_enable True --lora_r 128 --lora_alpha 256 --mm_projector_lr 2e-5 \
-    --deepspeed ./scripts/zero2.json \
     --model_name_or_path liuhaotian/llava-v1.5-7b \
     --version v1 \
     --data_path /kaggle/input/datasets/tranthingocbich/vi-llava-data-2k/vi_llava_data/data.json \
@@ -31,6 +30,6 @@ deepspeed llava/train/train_mem.py \
     --logging_steps 1 \
     --model_max_length 2048 \
     --gradient_checkpointing True \
-    --dataloader_num_workers 4 \
+    --dataloader_num_workers 2 \
     --lazy_preprocess True \
     --report_to none
