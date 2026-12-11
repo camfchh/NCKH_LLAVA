@@ -1,7 +1,9 @@
 #!/bin/bash
 
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
 CUDA_VISIBLE_DEVICES=0 python llava/train/train_mem.py \
-    --lora_enable True --lora_r 128 --lora_alpha 256 --mm_projector_lr 2e-5 \
+    --lora_enable True --lora_r 64 --lora_alpha 128 --mm_projector_lr 2e-5 \
     --model_name_or_path liuhaotian/llava-v1.5-7b \
     --version v1 \
     --data_path /kaggle/input/datasets/tranthingocbich/vi-llava-data-2k/vi_llava_data/data.json \
@@ -16,9 +18,9 @@ CUDA_VISIBLE_DEVICES=0 python llava/train/train_mem.py \
     --fp16 True \
     --output_dir /kaggle/working/checkpoints/llava-v1.5-7b-vi-task-lora \
     --num_train_epochs 1 \
-    --per_device_train_batch_size 2 \
-    --per_device_eval_batch_size 2 \
-    --gradient_accumulation_steps 8 \
+    --per_device_train_batch_size 1 \
+    --per_device_eval_batch_size 1 \
+    --gradient_accumulation_steps 16 \
     --evaluation_strategy "no" \
     --save_strategy "steps" \
     --save_steps 200 \
@@ -28,7 +30,7 @@ CUDA_VISIBLE_DEVICES=0 python llava/train/train_mem.py \
     --warmup_ratio 0.03 \
     --lr_scheduler_type "cosine" \
     --logging_steps 1 \
-    --model_max_length 2048 \
+    --model_max_length 1024 \
     --gradient_checkpointing True \
     --dataloader_num_workers 2 \
     --lazy_preprocess True \
