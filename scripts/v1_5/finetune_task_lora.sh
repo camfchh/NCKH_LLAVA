@@ -6,7 +6,7 @@ deepspeed llava/train/train_mem.py \
     --model_name_or_path liuhaotian/llava-v1.5-7b \
     --version v1 \
     --data_path /kaggle/input/datasets/tranthingocbich/vi-llava-data-2k/vi_llava_data/data.json \
-    --image_folder /kaggle/input/datasets/tranthingocbich/vi-llava-data-2k/vi_llava_data/images \
+    --image_folder /kaggle/input/datasets/tranthingocbich/vi-llava-data-2k/vi_llava_data \
     --vision_tower openai/clip-vit-large-patch14-336 \
     --mm_projector_type mlp2x_gelu \
     --mm_vision_select_layer -2 \
