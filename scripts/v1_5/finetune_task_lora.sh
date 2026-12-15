@@ -4,6 +4,7 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
 CUDA_VISIBLE_DEVICES=0 python llava/train/train_mem.py \
     --lora_enable True --lora_r 64 --lora_alpha 128 --mm_projector_lr 2e-5 \
+    --bits 4 \
     --model_name_or_path liuhaotian/llava-v1.5-7b \
     --version v1 \
     --data_path /kaggle/input/datasets/tranthingocbich/vi-llava-data-2k/vi_llava_data/data.json \
