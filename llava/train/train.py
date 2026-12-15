@@ -874,10 +874,6 @@ def train(attn_implementation=None):
                 model.to(torch.float16)
         rank0_print("Adding LoRA adapters...")
         model = get_peft_model(model, lora_config)
-        if training_args.fp16:
-            for param in model.parameters():
-                if param.requires_grad:
-                    param.data = param.data.to(torch.float32)
 
     if 'mpt' in model_args.model_name_or_path:
         tokenizer = transformers.AutoTokenizer.from_pretrained(
@@ -959,6 +955,11 @@ def train(attn_implementation=None):
                 if hasattr(module, 'weight'):
                     if training_args.bf16 and module.weight.dtype == torch.float32:
                         module = module.to(torch.bfloat16)
+
+    if training_args.lora_enable and training_args.fp16:
+        for param in model.parameters():
+            if param.requires_grad:
+                param.data = param.data.to(torch.float32)
 
     data_module = make_supervised_data_module(tokenizer=tokenizer,
                                               data_args=data_args)
