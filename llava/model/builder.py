@@ -52,6 +52,11 @@ def load_pretrained_model(model_path, model_base, model_name, load_8bit=False, l
         if 'lora' in model_name.lower() and model_base is not None:
             from llava.model.language_model.llava_llama import LlavaConfig
             lora_cfg_pretrained = LlavaConfig.from_pretrained(model_path)
+            if getattr(lora_cfg_pretrained, "quantization_config", None) is not None:
+                # The LoRA checkpoint may have been trained with --bits 4/8 (QLoRA), which
+                # saves a quantization_config into config.json. Loading model_base with that
+                # config would silently re-quantize it (e.g. lm_head), breaking a plain fp16 merge.
+                lora_cfg_pretrained.quantization_config = None
             tokenizer = AutoTokenizer.from_pretrained(model_base, use_fast=False)
             print('Loading LLaVA from base model...')
             model = LlavaLlamaForCausalLM.from_pretrained(model_base, low_cpu_mem_usage=True, config=lora_cfg_pretrained, **kwargs)
