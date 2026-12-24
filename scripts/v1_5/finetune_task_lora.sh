@@ -23,7 +23,7 @@ CUDA_VISIBLE_DEVICES=0 python llava/train/train_mem.py \
     --group_by_modality_length True \
     --fp16 True \
     --output_dir /kaggle/working/checkpoints/llava-v1.5-7b-vi-task-lora \
-    --num_train_epochs 1 \
+    --num_train_epochs 2 \
     --per_device_train_batch_size 1 \
     --per_device_eval_batch_size 1 \
     --gradient_accumulation_steps 16 \
@@ -36,7 +36,7 @@ CUDA_VISIBLE_DEVICES=0 python llava/train/train_mem.py \
     --warmup_ratio 0.03 \
     --lr_scheduler_type "cosine" \
     --logging_steps 1 \
-    --model_max_length 1024 \
+    --model_max_length 1536 \
     --gradient_checkpointing True \
     --dataloader_num_workers 2 \
     --lazy_preprocess True \
