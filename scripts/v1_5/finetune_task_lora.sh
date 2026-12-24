@@ -2,13 +2,18 @@
 
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
+# Cho phep ghi de duong dan du lieu tu bien moi truong (dat truoc khi goi script nay)
+# vi du trong notebook Kaggle: export DATA_PATH=... ; export IMAGE_FOLDER=...
+DATA_PATH="${DATA_PATH:-/kaggle/input/datasets/tranthingocbich/vi-llava-data-2k/vi_llava_data/data.json}"
+IMAGE_FOLDER="${IMAGE_FOLDER:-/kaggle/input/datasets/tranthingocbich/vi-llava-data-2k/vi_llava_data}"
+
 CUDA_VISIBLE_DEVICES=0 python llava/train/train_mem.py \
     --lora_enable True --lora_r 64 --lora_alpha 128 --mm_projector_lr 2e-5 \
     --bits 4 \
     --model_name_or_path liuhaotian/llava-v1.5-7b \
     --version v1 \
-    --data_path /kaggle/input/datasets/tranthingocbich/vi-llava-data-2k/vi_llava_data/data.json \
-    --image_folder /kaggle/input/datasets/tranthingocbich/vi-llava-data-2k/vi_llava_data \
+    --data_path "$DATA_PATH" \
+    --image_folder "$IMAGE_FOLDER" \
     --vision_tower openai/clip-vit-large-patch14-336 \
     --mm_projector_type mlp2x_gelu \
     --mm_vision_select_layer -2 \
