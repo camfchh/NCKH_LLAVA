@@ -23,11 +23,15 @@ import pathlib
 from typing import Dict, Optional, Sequence, List
 
 import torch
-import numpy
 
 # Fix lỗi khi resume checkpoint tren PyTorch >= 2.6 (torch.load mac dinh weights_only=True
-# chan global numpy khi doc rng_state.pth cua checkpoint cu).
-torch.serialization.add_safe_globals([numpy._core.multiarray._reconstruct])
+# chan cac global numpy khi doc rng_state.pth cua checkpoint cu). Checkpoint la do chinh
+# minh tao ra nen weights_only=False an toan.
+_orig_torch_load = torch.load
+def _patched_torch_load(*args, **kwargs):
+    kwargs.setdefault("weights_only", False)
+    return _orig_torch_load(*args, **kwargs)
+torch.load = _patched_torch_load
 
 import transformers
 import tokenizers
